@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prediction Result</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --ok: #166534;
+      --bad: #991b1b;
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --ink: #1f2937;
+    }
+    body {
+      font-family: "Book Antiqua", Palatino, serif;
+      background: linear-gradient(180deg, #ecfeff, var(--bg));
+      min-height: 100vh;
+      color: var(--ink);
+    }
+    .result-card {
+      border: none;
+      border-radius: 1rem;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+      animation: pop 0.6s ease;
+    }
+    .pill-ok { background: rgba(22, 101, 52, 0.1); color: var(--ok); }
+    .pill-bad { background: rgba(153, 27, 27, 0.1); color: var(--bad); }
+    @keyframes pop {
+      from {opacity: 0; transform: scale(0.98);} 
+      to {opacity: 1; transform: scale(1);} 
+    }
+  </style>
+</head>
+<body>
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="card result-card p-4 p-md-5">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="h3 mb-0">Prediction Result</h1>
+            <span class="badge text-bg-secondary">{{ model_name }}</span>
+          </div>
+
+          <div class="mb-3">
+            <span class="badge fs-6 {% if prediction == 'Approved' %}pill-ok{% else %}pill-bad{% endif %}">
+              {{ prediction }}
+            </span>
+          </div>
+
+          <p class="lead mb-4">Confidence: <strong>{{ confidence }}%</strong></p>
+
+          <h2 class="h5">Top 3 Influential Features</h2>
+          <div class="list-group mb-4">
+            {% for item in top_factors %}
+            <div class="list-group-item d-flex justify-content-between align-items-center">
+              <span>{{ item.feature }}</span>
+              <span class="small {% if 'increased' in item.effect %}text-success{% else %}text-danger{% endif %}">
+                {{ item.effect }}
+              </span>
+            </div>
+            {% endfor %}
+          </div>
+
+          <div class="d-flex gap-2">
+            <a href="/predict" class="btn btn-primary">Try Another Prediction</a>
+            <a href="/" class="btn btn-outline-secondary">Back Home</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

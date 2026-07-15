@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Credit Card Approval Prediction</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg1: #f2efe9;
+      --bg2: #d8e2dc;
+      --ink: #1b2a2f;
+      --accent: #0f766e;
+      --accent-soft: #99f6e4;
+    }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: radial-gradient(circle at top left, var(--bg2), var(--bg1));
+      min-height: 100vh;
+      color: var(--ink);
+    }
+    .hero-card {
+      border: none;
+      border-radius: 1.2rem;
+      box-shadow: 0 18px 45px rgba(18, 38, 49, 0.14);
+      overflow: hidden;
+      animation: rise 0.7s ease;
+    }
+    .hero-accent {
+      background: linear-gradient(130deg, var(--accent), #14532d);
+      color: #fff;
+    }
+    @keyframes rise {
+      from {opacity: 0; transform: translateY(14px);} 
+      to {opacity: 1; transform: translateY(0);} 
+    }
+  </style>
+</head>
+<body>
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+        <div class="card hero-card">
+          <div class="row g-0">
+            <div class="col-md-7 p-4 p-md-5">
+              <h1 class="display-6 fw-bold">Credit Card Approval Prediction System</h1>
+              <p class="lead mt-3">
+                This academic project predicts whether an applicant is likely to be approved or not approved
+                using demographic, financial, and historical repayment behavior features.
+              </p>
+              <p class="mb-4">
+                Models compared: Logistic Regression, Decision Tree, Random Forest, and XGBoost.
+                Best model is selected by F1 score.
+              </p>
+              <a href="/predict" class="btn btn-lg btn-success px-4">Go To Prediction Form</a>
+              {% if startup_error %}
+              <div class="alert alert-warning mt-4 mb-0" role="alert">
+                {{ startup_error }}
+              </div>
+              {% endif %}
+            </div>
+            <div class="col-md-5 hero-accent d-flex align-items-center p-4">
+              <div>
+                <h3 class="fw-semibold">What you will see</h3>
+                <ul class="mb-0">
+                  <li>Approval / Not Approved outcome</li>
+                  <li>Prediction confidence percentage</li>
+                  <li>Top 3 influential factors with direction</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

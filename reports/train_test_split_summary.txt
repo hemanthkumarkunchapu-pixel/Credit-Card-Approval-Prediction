@@ -1,0 +1,14 @@
+Train/Test Split Summary
+========================
+Train rows: 29165
+Test rows: 7292
+Split ratio: 80.00% train / 20.00% test
+
+Target distribution (%):
+Train:
+0    12.220127
+1    87.779873
+
+Test:
+0    12.21887
+1    87.78113

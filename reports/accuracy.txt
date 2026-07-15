@@ -1,0 +1,6 @@
+Logistic Regression: 0.9908
+Decision Tree: 1.0000
+Random Forest: 1.0000
+XGBoost: 1.0000
+
+Best model by F1: Decision Tree (F1=1.0000)

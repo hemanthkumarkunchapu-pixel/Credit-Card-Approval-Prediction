@@ -1,0 +1,44 @@
+=== Logistic Regression ===
+              precision    recall  f1-score   support
+
+           0     0.9301    1.0000    0.9638       891
+           1     1.0000    0.9895    0.9947      6401
+
+    accuracy                         0.9908      7292
+   macro avg     0.9650    0.9948    0.9793      7292
+weighted avg     0.9915    0.9908    0.9910      7292
+
+
+=== Decision Tree ===
+              precision    recall  f1-score   support
+
+           0     1.0000    1.0000    1.0000       891
+           1     1.0000    1.0000    1.0000      6401
+
+    accuracy                         1.0000      7292
+   macro avg     1.0000    1.0000    1.0000      7292
+weighted avg     1.0000    1.0000    1.0000      7292
+
+
+=== Random Forest ===
+              precision    recall  f1-score   support
+
+           0     1.0000    1.0000    1.0000       891
+           1     1.0000    1.0000    1.0000      6401
+
+    accuracy                         1.0000      7292
+   macro avg     1.0000    1.0000    1.0000      7292
+weighted avg     1.0000    1.0000    1.0000      7292
+
+
+=== XGBoost ===
+              precision    recall  f1-score   support
+
+           0     1.0000    1.0000    1.0000       891
+           1     1.0000    1.0000    1.0000      6401
+
+    accuracy                         1.0000      7292
+   macro avg     1.0000    1.0000    1.0000      7292
+weighted avg     1.0000    1.0000    1.0000      7292
+
+
